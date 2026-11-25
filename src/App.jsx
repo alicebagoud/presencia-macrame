@@ -274,18 +274,113 @@ const ProductCard = ({
   reviews,
   onAddReview,
   onAddToCart,
+  onOpenLightbox, // 👈 Nueva prop para abrir en grande
 }) => {
+  const productImages = product.images || [product.image];
+  const [currentImgIndex, setCurrentImgIndex] = useState(0);
+
+  const prevImage = (e) => {
+    e.stopPropagation();
+    setCurrentImgIndex((prev) =>
+      prev === 0 ? productImages.length - 1 : prev - 1,
+    );
+  };
+
+  const nextImage = (e) => {
+    e.stopPropagation();
+    setCurrentImgIndex((prev) =>
+      prev === productImages.length - 1 ? 0 : prev + 1,
+    );
+  };
+
   return (
     <div className="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow flex flex-col h-full border border-[#F2EDE4]">
-      <div className="relative h-64 overflow-hidden group">
+      {/* Contenedor vertical (aspect-4/5) con fondo crema suave para no recortar fotos verticales */}
+      <div
+        onClick={() =>
+          onOpenLightbox({
+            images: productImages,
+            index: currentImgIndex,
+            title: product.name,
+          })
+        }
+        className="relative aspect-[4/5] bg-[#F8F5F0] overflow-hidden group cursor-zoom-in"
+      >
         <img
-          src={product.image}
-          alt={product.name}
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          src={productImages[currentImgIndex]}
+          alt={`${product.name} - vista ${currentImgIndex + 1}`}
+          className="w-full h-full object-contain p-2 transition-transform duration-500 group-hover:scale-105"
         />
+
+        {/* Flechas de navegación */}
+        {productImages.length > 1 && (
+          <>
+            <button
+              onClick={prevImage}
+              aria-label="Foto anterior"
+              className="absolute left-2 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white text-vinotinto-oscuro p-1.5 rounded-full shadow-md opacity-0 group-hover:opacity-100 transition-opacity z-10"
+            >
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="m15 18-6-6 6-6" />
+              </svg>
+            </button>
+
+            <button
+              onClick={nextImage}
+              aria-label="Siguiente foto"
+              className="absolute right-2 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white text-vinotinto-oscuro p-1.5 rounded-full shadow-md opacity-0 group-hover:opacity-100 transition-opacity z-10"
+            >
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="m9 18 6-6-6-6" />
+              </svg>
+            </button>
+
+            {/* Puntitos indicadores */}
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="absolute bottom-2.5 left-1/2 -translate-x-1/2 flex gap-1.5 bg-black/30 backdrop-blur-xs px-2.5 py-1 rounded-full z-10"
+            >
+              {productImages.map((_, idx) => (
+                <button
+                  key={idx}
+                  onClick={() => setCurrentImgIndex(idx)}
+                  aria-label={`Ir a foto ${idx + 1}`}
+                  className={`h-1.5 rounded-full transition-all ${
+                    idx === currentImgIndex
+                      ? "w-4 bg-white"
+                      : "w-1.5 bg-white/60 hover:bg-white"
+                  }`}
+                />
+              ))}
+            </div>
+          </>
+        )}
+
+        {/* Botón de Favoritos */}
         <button
-          onClick={() => onToggleFavorite(product.id)}
-          className="absolute top-3 right-3 p-2.5 bg-white/90 backdrop-blur-sm rounded-full shadow hover:scale-110 transition"
+          onClick={(e) => {
+            e.stopPropagation();
+            onToggleFavorite(product.id);
+          }}
+          className="absolute top-3 right-3 p-2.5 bg-white/90 backdrop-blur-sm rounded-full shadow hover:scale-110 transition z-10"
         >
           <Heart
             size={18}
@@ -293,7 +388,9 @@ const ProductCard = ({
             fill={isFavorite ? "currentColor" : "none"}
           />
         </button>
-        <span className="absolute top-3 left-3 bg-crema/90 text-vinotinto-oscuro text-xs font-semibold px-3 py-1 rounded-full shadow-sm">
+
+        {/* Etiqueta de Categoría */}
+        <span className="absolute top-3 left-3 bg-crema/95 text-vinotinto-oscuro text-xs font-semibold px-3 py-1 rounded-full shadow-sm z-10">
           {product.category}
         </span>
       </div>
@@ -390,6 +487,7 @@ export default function App() {
   const [favorites, setFavorites] = useState([]);
   const [isFavOpen, setIsFavOpen] = useState(false);
   const [reviews, setReviews] = useState({});
+  const [lightbox, setLightbox] = useState(null);
 
   const filteredProducts =
     activeCategory === "Todos"
@@ -524,6 +622,7 @@ export default function App() {
               reviews={reviews[product.id] || []}
               onAddReview={handleAddReview}
               onAddToCart={agregarAlCarrito}
+              onOpenLightbox={setLightbox}
             />
           ))}
         </div>
@@ -597,7 +696,7 @@ export default function App() {
                       className="flex gap-3 bg-white p-2.5 rounded-xl border border-gray-100 items-center"
                     >
                       <img
-                        src={prod.image}
+                        src={prod.images ? prod.images[0] : prod.image}
                         alt={prod.name}
                         className="w-14 h-14 object-cover rounded-lg"
                       />
@@ -631,6 +730,103 @@ export default function App() {
                 <MessageCircle size={18} /> Cotizar todo por WhatsApp
               </a>
             )}
+          </div>
+        </div>
+      )}
+      {/* Visor de Fotos en Grande (Lightbox) */}
+      {lightbox && (
+        <div
+          onClick={() => setLightbox(null)}
+          className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative max-w-3xl w-full flex flex-col items-center"
+          >
+            {/* Botón Cerrar */}
+            <button
+              onClick={() => setLightbox(null)}
+              className="self-end mb-3 text-white/80 hover:text-white bg-white/10 hover:bg-white/20 p-2 rounded-full transition"
+              aria-label="Cerrar vista ampliada"
+            >
+              <X size={24} />
+            </button>
+
+            {/* Imagen Ampliada */}
+            <div className="relative w-full flex items-center justify-center">
+              <img
+                src={lightbox.images[lightbox.index]}
+                alt={lightbox.title}
+                className="max-h-[78vh] w-auto object-contain rounded-xl shadow-2xl"
+              />
+
+              {/* Flechas si el producto tiene más de 1 foto */}
+              {lightbox.images.length > 1 && (
+                <>
+                  <button
+                    onClick={() =>
+                      setLightbox((prev) => ({
+                        ...prev,
+                        index:
+                          prev.index === 0
+                            ? prev.images.length - 1
+                            : prev.index - 1,
+                      }))
+                    }
+                    className="absolute left-2 sm:left-4 bg-white/90 hover:bg-white text-vinotinto-oscuro p-3 rounded-full shadow-lg transition"
+                  >
+                    <svg
+                      width="22"
+                      height="22"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d="m15 18-6-6 6-6" />
+                    </svg>
+                  </button>
+
+                  <button
+                    onClick={() =>
+                      setLightbox((prev) => ({
+                        ...prev,
+                        index:
+                          prev.index === prev.images.length - 1
+                            ? 0
+                            : prev.index + 1,
+                      }))
+                    }
+                    className="absolute right-2 sm:right-4 bg-white/90 hover:bg-white text-vinotinto-oscuro p-3 rounded-full shadow-lg transition"
+                  >
+                    <svg
+                      width="22"
+                      height="22"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d="m9 18 6-6-6-6" />
+                    </svg>
+                  </button>
+                </>
+              )}
+            </div>
+
+            {/* Título y contador */}
+            <div className="mt-4 text-center text-white">
+              <p className="font-bold text-lg">{lightbox.title}</p>
+              {lightbox.images.length > 1 && (
+                <p className="text-xs text-white/70 mt-1">
+                  Foto {lightbox.index + 1} de {lightbox.images.length}
+                </p>
+              )}
+            </div>
           </div>
         </div>
       )}
