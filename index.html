@@ -26,9 +26,24 @@
       content="https://tu-enlace-de-netlify.netlify.app/foto-preview.jpg"
     />
     <meta property="og:url" content="presencia-macrame.netlify.app" />
+    
   </head>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
+
+  <script>
+  if (window.tailwind) {
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            calligraffitti: ["calligraffitti", "cursive"],
+          },
+        },
+      },
+    };
+  }
+</script>
 </html>

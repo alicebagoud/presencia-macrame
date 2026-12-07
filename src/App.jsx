@@ -124,11 +124,11 @@ const ReviewSection = ({ productId, reviews, onAddReview }) => {
   };
 
   return (
-    <div className="mt-4 border-t border-vinotinto-oscuro/15 pt-3">
+    <div className="mt-4 border-t border-[#622c1c]/15 pt-3">
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center justify-between w-full text-xs sm:text-sm font-semibold text-vinotinto-oscuro hover:opacity-80 transition py-1"
+        className="flex items-center justify-between w-full text-xs sm:text-sm font-semibold text-[#622c1c] hover:opacity-80 transition py-1"
       >
         <span>Reseñas ({reviews.length})</span>
         {isOpen ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
@@ -145,7 +145,7 @@ const ReviewSection = ({ productId, reviews, onAddReview }) => {
               reviews.map((r) => (
                 <div key={r.id} className="bg-[#F2EDE4] p-2.5 rounded-xl text-xs">
                   <div className="flex justify-between items-center mb-1">
-                    <span className="font-bold text-vinotinto-oscuro">
+                    <span className="font-bold text-[#622c1c]">
                       {r.author}
                     </span>
                     <div className="flex text-amber-500">
@@ -166,14 +166,14 @@ const ReviewSection = ({ productId, reviews, onAddReview }) => {
 
           <form
             onSubmit={handleSubmit}
-            className="bg-crema p-3 rounded-xl border border-vinotinto-oscuro/10 space-y-2"
+            className="bg-crema p-3 rounded-xl border border-[#622c1c]/10 space-y-2"
           >
             <input
               type="text"
               placeholder="Tu nombre"
               value={author}
               onChange={(e) => setAuthor(e.target.value)}
-              className="w-full text-xs p-2 rounded-lg border border-gray-300 focus:outline-none focus:border-vinotinto-oscuro bg-white"
+              className="w-full text-xs p-2 rounded-lg border border-gray-300 focus:outline-none focus:border-[#622c1c] bg-white"
               required
             />
             <div className="flex items-center gap-2">
@@ -194,12 +194,12 @@ const ReviewSection = ({ productId, reviews, onAddReview }) => {
               placeholder="¿Qué tal tu experiencia?"
               value={text}
               onChange={(e) => setText(e.target.value)}
-              className="w-full text-xs p-2 rounded-lg border border-gray-300 focus:outline-none focus:border-vinotinto-oscuro bg-white resize-none h-14"
+              className="w-full text-xs p-2 rounded-lg border border-gray-300 focus:outline-none focus:border-[#622c1c] bg-white resize-none h-14"
               required
             />
             <button
               type="submit"
-              className="w-full py-2 bg-vinotinto-oscuro text-crema text-xs font-semibold rounded-lg hover:opacity-90 transition"
+              className="w-full py-2 bg-[#622c1c] text-crema text-xs font-semibold rounded-lg hover:opacity-90 transition"
             >
               Publicar Reseña
             </button>
@@ -274,7 +274,7 @@ const ProductCard = ({
               type="button"
               onClick={prevImage}
               aria-label="Foto anterior"
-              className="absolute left-2 top-1/2 -translate-y-1/2 bg-white/95 hover:bg-white text-vinotinto-oscuro p-2 rounded-full shadow-md opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity z-10"
+              className="absolute left-2 top-1/2 -translate-y-1/2 bg-white/95 hover:bg-white text-[#622c1c] p-2 rounded-full shadow-md opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity z-10"
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                 <path d="m15 18-6-6 6-6" />
@@ -285,7 +285,7 @@ const ProductCard = ({
               type="button"
               onClick={nextImage}
               aria-label="Siguiente foto"
-              className="absolute right-2 top-1/2 -translate-y-1/2 bg-white/95 hover:bg-white text-vinotinto-oscuro p-2 rounded-full shadow-md opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity z-10"
+              className="absolute right-2 top-1/2 -translate-y-1/2 bg-white/95 hover:bg-white text-[#622c1c] p-2 rounded-full shadow-md opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity z-10"
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                 <path d="m9 18 6-6-6-6" />
@@ -326,7 +326,7 @@ const ProductCard = ({
         >
           <Heart
             size={18}
-            className={isFavorite ? "text-vinotinto-oscuro" : "text-gray-400"}
+            className={isFavorite ? "text-[#622c1c]" : "text-gray-400"}
             fill={isFavorite ? "currentColor" : "none"}
           />
         </button>
@@ -342,13 +342,13 @@ const ProductCard = ({
       <div className="p-4 sm:p-5 flex flex-col flex-grow">
         {/* Fila superior: Categoría + Puntuación si tiene reseñas */}
         <div className="flex items-center justify-between gap-2 mb-1.5">
-          <span className="text-[11px] font-semibold uppercase tracking-wider text-vinotinto-oscuro/70">
+          <span className="text-[11px] font-semibold uppercase tracking-wider text-[#622c1c]/70">
             {product.category}
           </span>
 
           {reviewCount > 0 && (
             <span
-              className="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#F2EDE4] text-vinotinto-oscuro shrink-0"
+              className="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#F2EDE4] text-[#622c1c] shrink-0"
               title={`${avgRating} de 5 (${reviewCount} reseñas)`}
             >
               <Star size={11} fill="currentColor" className="text-amber-500" />
@@ -358,20 +358,20 @@ const ProductCard = ({
           )}
         </div>
 
-        <h3 className="text-lg font-bold text-vinotinto-oscuro mb-1">
+        <h3 className="text-lg font-bold text-[#622c1c] mb-1">
           {product.name}
         </h3>
         <p className="text-xs text-gray-600 line-clamp-2 mb-3 flex-grow">
           {product.description}
         </p>
-        <p className="text-xl font-bold text-vinotinto-oscuro mb-4">
+        <p className="text-xl font-bold text-[#622c1c] mb-4">
           {formatPrice(product.price)}
         </p>
 
         <button
           type="button"
           onClick={() => onAddToCart(product)}
-          className="flex items-center justify-center gap-2 w-full py-3 bg-vinotinto-oscuro text-crema rounded-xl font-semibold hover:opacity-90 active:scale-[0.99] transition shadow-sm text-sm"
+          className="flex items-center justify-center gap-2 w-full py-3 bg-[#622c1c] text-crema rounded-xl font-semibold hover:opacity-90 active:scale-[0.99] transition shadow-sm text-sm"
         >
           <ShoppingBag size={17} />
           {statusInfo.cta}
@@ -589,10 +589,10 @@ export default function App() {
       <nav className="sticky top-0 z-40 bg-crema/95 backdrop-blur border-b border-[#F2EDE4] shadow-xs">
         <div className="max-w-7xl mx-auto px-4 h-16 sm:h-20 flex justify-between items-center gap-2">
           <div className="flex items-center gap-2 min-w-0">
-            <Leaf className="text-vinotinto-oscuro shrink-0" size={24} />
-            <span className="text-lg sm:text-2xl font-bold text-vinotinto-oscuro tracking-tight truncate">
-              Presencia Macramé
-            </span>
+            <Leaf className="text-[#622c1c] shrink-0" size={24} />
+            <span className="font-calligraffitti text-2xl sm:text-3xl text-[#622c1c] truncate">
+  Presencia Macramé
+</span>
           </div>
 
           <div className="flex items-center gap-2 sm:gap-4 shrink-0">
@@ -600,7 +600,7 @@ export default function App() {
               href="https://www.instagram.com/presencia.macrame/"
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2 text-vinotinto-oscuro hover:bg-[#F2EDE4] rounded-full transition flex items-center gap-1.5 font-medium text-sm"
+              className="p-2 text-[#622c1c] hover:bg-[#F2EDE4] rounded-full transition flex items-center gap-1.5 font-medium text-sm"
               aria-label="Instagram"
             >
               <Instagram size={20} />
@@ -612,14 +612,14 @@ export default function App() {
               type="button"
               onClick={() => setIsFavOpen(true)}
               aria-label="Ver favoritos"
-              className="relative p-2 text-vinotinto-oscuro hover:bg-[#F2EDE4] rounded-full transition"
+              className="relative p-2 text-[#622c1c] hover:bg-[#F2EDE4] rounded-full transition"
             >
               <Heart
                 size={21}
                 fill={favorites.length > 0 ? "currentColor" : "none"}
               />
               {favorites.length > 0 && (
-                <span className="absolute top-0.5 right-0.5 bg-vinotinto-oscuro text-crema text-[10px] font-bold h-4 w-4 rounded-full flex items-center justify-center">
+                <span className="absolute top-0.5 right-0.5 bg-[#622c1c] text-crema text-[10px] font-bold h-4 w-4 rounded-full flex items-center justify-center">
                   {favorites.length}
                 </span>
               )}
@@ -630,12 +630,12 @@ export default function App() {
               type="button"
               onClick={() => setIsCartOpen(true)}
               aria-label="Ver carrito de compras"
-              className="relative flex items-center gap-1.5 px-3 py-2 bg-vinotinto-oscuro text-crema rounded-full text-xs font-semibold hover:opacity-90 transition shadow-xs"
+              className="relative flex items-center gap-1.5 px-3 py-2 bg-[#622c1c] text-crema rounded-full text-xs font-semibold hover:opacity-90 transition shadow-xs"
             >
               <ShoppingBag size={17} />
               <span className="hidden sm:inline">Carrito</span>
               {totalItemsCarrito > 0 && (
-                <span className="bg-crema text-vinotinto-oscuro text-[10px] font-bold px-1.5 py-0.5 rounded-full">
+                <span className="bg-crema text-[#622c1c] text-[10px] font-bold px-1.5 py-0.5 rounded-full">
                   {totalItemsCarrito}
                 </span>
               )}
@@ -645,13 +645,12 @@ export default function App() {
       </nav>
 
       {/* Hero Section */}
-      <header className="py-14 sm:py-20 px-4 text-center textura-vinotinto shadow-inner border-b border-vinotinto-oscuro/30">
+      <header className="py-14 sm:py-20 px-4 text-center textura-vinotinto shadow-inner border-b border-[#622c1c]/30">
         <h1 className="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight mb-4 drop-shadow-sm text-crema-claro">
-          Arte hecho nudo a nudo
+          El arte de estar presente
         </h1>
         <p className="text-crema/90 max-w-xl mx-auto mb-8 text-sm sm:text-base leading-relaxed font-light">
-          Piezas únicas tejidas a mano para darle calidez y estilo bohemio a tus
-          rincones favoritos.
+          Decoración y accesorios tejidos a mano para recordarnos permanecer en el aquí y el ahora.
         </p>
         <button
           type="button"
@@ -660,7 +659,7 @@ export default function App() {
               .getElementById("catalogo")
               .scrollIntoView({ behavior: "smooth" })
           }
-          className="inline-flex items-center gap-2 bg-crema-claro text-vinotinto-oscuro px-7 py-3 rounded-full font-bold text-sm shadow-lg hover:bg-vinotinto hover:text-crema transition-all duration-300"
+          className="inline-flex items-center gap-2 bg-crema-claro text-[#622c1c] px-7 py-3 rounded-full font-bold text-sm shadow-lg hover:bg-[#622c1c] hover:text-crema transition-all duration-300"
         >
           Explorar Catálogo <ChevronDown size={16} />
         </button>
@@ -669,9 +668,9 @@ export default function App() {
       {/* Catálogo con menú lateral izquierdo ocultable */}
       <main id="catalogo" className="max-w-7xl mx-auto px-4 py-8 sm:py-12">
         {/* Barra de control superior del catálogo */}
-        <div className="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-vinotinto-oscuro/15">
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-[#622c1c]/15">
           <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-vinotinto-oscuro">
+            <h2 className="text-xl sm:text-2xl font-bold text-[#622c1c]">
               Catálogo
             </h2>
             <p className="text-xs text-gray-600">
@@ -685,7 +684,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={limpiarFiltros}
-                className="px-3 py-2 rounded-full text-xs font-medium bg-white text-vinotinto-oscuro border border-vinotinto-oscuro/20 hover:bg-[#F2EDE4]"
+                className="px-3 py-2 rounded-full text-xs font-medium bg-white text-[#622c1c] border border-[#622c1c]/20 hover:bg-[#F2EDE4]"
               >
                 Limpiar ({activeFiltersCount})
               </button>
@@ -694,7 +693,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => setIsFiltersOpen((prev) => !prev)}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold bg-vinotinto-oscuro text-crema shadow-xs hover:opacity-90 transition"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold bg-[#622c1c] text-crema shadow-xs hover:opacity-90 transition"
             >
               <SlidersHorizontal size={15} />
               <span>{isFiltersOpen ? "Ocultar filtros" : "Filtrar"}</span>
@@ -707,7 +706,7 @@ export default function App() {
           {isFiltersOpen && (
             <aside className="w-full lg:w-64 shrink-0 lg:sticky lg:top-24 bg-white/95 backdrop-blur-xs rounded-2xl p-5 border border-[#F2EDE4] shadow-xs space-y-6">
               <div className="flex items-center justify-between lg:hidden pb-2 border-b border-gray-100">
-                <span className="text-xs font-bold uppercase tracking-wider text-vinotinto-oscuro">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#622c1c]">
                   Filtros múltiples
                 </span>
                 <button
@@ -729,7 +728,7 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => setSelectedStatuses([])}
-                      className="text-[11px] text-vinotinto-oscuro underline"
+                      className="text-[11px] text-[#622c1c] underline"
                     >
                       Todos
                     </button>
@@ -746,8 +745,8 @@ export default function App() {
                         onClick={() => toggleStatus(key)}
                         className={`px-3.5 py-2 rounded-xl text-xs font-medium flex items-center justify-between gap-2 transition ${
                           active
-                            ? "bg-vinotinto-oscuro text-crema shadow-xs"
-                            : "bg-[#F8F5F0] text-vinotinto-oscuro hover:bg-[#F2EDE4]"
+                            ? "bg-[#622c1c] text-crema shadow-xs"
+                            : "bg-[#F8F5F0] text-[#622c1c] hover:bg-[#F2EDE4]"
                         }`}
                       >
                         <span>{cfg.filterLabel}</span>
@@ -770,7 +769,7 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => setSelectedCategories([])}
-                      className="text-[11px] text-vinotinto-oscuro underline"
+                      className="text-[11px] text-[#622c1c] underline"
                     >
                       Limpiar
                     </button>
@@ -783,8 +782,8 @@ export default function App() {
                     onClick={() => toggleCategory("Todos")}
                     className={`px-3.5 py-2 rounded-xl text-xs font-medium text-left transition ${
                       selectedCategories.length === 0
-                        ? "bg-vinotinto-oscuro text-crema shadow-xs"
-                        : "bg-[#F8F5F0] text-vinotinto-oscuro hover:bg-[#F2EDE4]"
+                        ? "bg-[#622c1c] text-crema shadow-xs"
+                        : "bg-[#F8F5F0] text-[#622c1c] hover:bg-[#F2EDE4]"
                     }`}
                   >
                     Todas las categorías
@@ -799,8 +798,8 @@ export default function App() {
                         onClick={() => toggleCategory(cat)}
                         className={`px-3.5 py-2 rounded-xl text-xs font-medium flex items-center justify-between gap-2 transition ${
                           active
-                            ? "bg-vinotinto-oscuro text-crema shadow-xs"
-                            : "bg-[#F8F5F0] text-vinotinto-oscuro hover:bg-[#F2EDE4]"
+                            ? "bg-[#622c1c] text-crema shadow-xs"
+                            : "bg-[#F8F5F0] text-[#622c1c] hover:bg-[#F2EDE4]"
                         }`}
                       >
                         <span>{cat}</span>
@@ -825,7 +824,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={limpiarFiltros}
-                  className="px-5 py-2.5 bg-vinotinto-oscuro text-crema text-xs font-semibold rounded-full"
+                  className="px-5 py-2.5 bg-[#622c1c] text-crema text-xs font-semibold rounded-full"
                 >
                   Ver todas las piezas
                 </button>
@@ -851,7 +850,7 @@ export default function App() {
       </main>
 
       {/* Footer */}
-      <footer className="bg-vinotinto-oscuro text-crema py-10 mt-16 text-center text-xs space-y-4">
+      <footer className="bg-[#622c1c] text-crema py-10 mt-16 text-center text-xs space-y-4">
         <div className="flex justify-center items-center gap-2">
           <Leaf size={20} />
           <span className="text-lg font-bold">Presencia Macramé</span>
@@ -892,7 +891,7 @@ export default function App() {
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           aria-label="Volver arriba"
-          className="fixed bottom-5 left-4 z-40 h-11 w-11 rounded-full bg-white text-vinotinto-oscuro border border-vinotinto-oscuro/20 shadow-lg hover:bg-[#F2EDE4] transition flex items-center justify-center font-bold"
+          className="fixed bottom-5 left-4 z-40 h-11 w-11 rounded-full bg-white text-[#622c1c] border border-[#622c1c]/20 shadow-lg hover:bg-[#F2EDE4] transition flex items-center justify-center font-bold"
         >
           ↑
         </button>
@@ -903,7 +902,7 @@ export default function App() {
         <button
           type="button"
           onClick={() => setIsCartOpen(true)}
-          className="fixed bottom-5 right-4 z-40 bg-vinotinto-oscuro text-crema px-5 py-3.5 rounded-full font-bold text-xs sm:text-sm shadow-2xl hover:scale-105 transition-all flex items-center gap-2 border-2 border-crema"
+          className="fixed bottom-5 right-4 z-40 bg-[#622c1c] text-crema px-5 py-3.5 rounded-full font-bold text-xs sm:text-sm shadow-2xl hover:scale-105 transition-all flex items-center gap-2 border-2 border-crema"
         >
           <ShoppingBag size={17} />
           <span>
@@ -923,14 +922,14 @@ export default function App() {
             className="w-full max-w-md bg-crema h-full shadow-2xl p-5 sm:p-6 flex flex-col justify-between"
           >
             <div className="flex flex-col min-h-0 flex-1">
-              <div className="flex justify-between items-center pb-4 border-b border-vinotinto-oscuro/20">
-                <h3 className="font-bold text-vinotinto-oscuro text-lg flex items-center gap-2">
+              <div className="flex justify-between items-center pb-4 border-b border-[#622c1c]/20">
+                <h3 className="font-bold text-[#622c1c] text-lg flex items-center gap-2">
                   <ShoppingBag size={20} /> Tu Carrito ({totalItemsCarrito})
                 </h3>
                 <button
                   type="button"
                   onClick={() => setIsCartOpen(false)}
-                  className="text-gray-500 hover:text-vinotinto-oscuro p-1"
+                  className="text-gray-500 hover:text-[#622c1c] p-1"
                 >
                   <X size={20} />
                 </button>
@@ -957,7 +956,7 @@ export default function App() {
                           className="w-16 h-16 object-cover rounded-lg shrink-0"
                         />
                         <div className="flex-1 min-w-0">
-                          <h4 className="text-xs font-bold text-vinotinto-oscuro truncate">
+                          <h4 className="text-xs font-bold text-[#622c1c] truncate">
                             {item.name}
                           </h4>
                           <span
@@ -976,7 +975,7 @@ export default function App() {
                             type="button"
                             onClick={() => cambiarCantidad(item.id, -1)}
                             aria-label="Disminuir cantidad"
-                            className="w-8 h-8 rounded-full border border-vinotinto-oscuro/25 text-vinotinto-oscuro font-bold text-sm hover:bg-[#F2EDE4]"
+                            className="w-8 h-8 rounded-full border border-[#622c1c]/25 text-[#622c1c] font-bold text-sm hover:bg-[#F2EDE4]"
                           >
                             −
                           </button>
@@ -987,7 +986,7 @@ export default function App() {
                             type="button"
                             onClick={() => cambiarCantidad(item.id, 1)}
                             aria-label="Aumentar cantidad"
-                            className="w-8 h-8 rounded-full border border-vinotinto-oscuro/25 text-vinotinto-oscuro font-bold text-sm hover:bg-[#F2EDE4]"
+                            className="w-8 h-8 rounded-full border border-[#622c1c]/25 text-[#622c1c] font-bold text-sm hover:bg-[#F2EDE4]"
                           >
                             +
                           </button>
@@ -1000,15 +999,15 @@ export default function App() {
             </div>
 
             {carrito.length > 0 && (
-              <div className="pt-4 border-t border-vinotinto-oscuro/20 space-y-3">
-                <div className="flex justify-between items-center text-sm font-bold text-vinotinto-oscuro">
+              <div className="pt-4 border-t border-[#622c1c]/20 space-y-3">
+                <div className="flex justify-between items-center text-sm font-bold text-[#622c1c]">
                   <span>Total estimado</span>
                   <span className="text-lg">{formatPrice(totalEstimado)}</span>
                 </div>
                 <button
                   type="button"
                   onClick={enviarPedido}
-                  className="w-full py-3.5 bg-vinotinto-oscuro text-crema text-center text-sm font-bold rounded-xl shadow hover:opacity-90 transition flex justify-center items-center gap-2"
+                  className="w-full py-3.5 bg-[#622c1c] text-crema text-center text-sm font-bold rounded-xl shadow hover:opacity-90 transition flex justify-center items-center gap-2"
                 >
                   Enviar Pedido por WhatsApp
                 </button>
@@ -1029,15 +1028,15 @@ export default function App() {
             className="w-full max-w-sm bg-crema h-full shadow-2xl p-6 flex flex-col justify-between"
           >
             <div>
-              <div className="flex justify-between items-center pb-4 border-b border-vinotinto-oscuro/20">
-                <h3 className="font-bold text-vinotinto-oscuro text-lg flex items-center gap-2">
+              <div className="flex justify-between items-center pb-4 border-b border-[#622c1c]/20">
+                <h3 className="font-bold text-[#622c1c] text-lg flex items-center gap-2">
                   <Heart size={20} fill="currentColor" /> Favoritos (
                   {favoriteProducts.length})
                 </h3>
                 <button
                   type="button"
                   onClick={() => setIsFavOpen(false)}
-                  className="text-gray-500 hover:text-vinotinto-oscuro"
+                  className="text-gray-500 hover:text-[#622c1c]"
                 >
                   <X size={20} />
                 </button>
@@ -1060,7 +1059,7 @@ export default function App() {
                         className="w-14 h-14 object-cover rounded-lg shrink-0"
                       />
                       <div className="flex-1 min-w-0">
-                        <h4 className="text-xs font-bold text-vinotinto-oscuro truncate">
+                        <h4 className="text-xs font-bold text-[#622c1c] truncate">
                           {prod.name}
                         </h4>
                         <p className="text-xs font-semibold text-gray-700">
@@ -1069,7 +1068,7 @@ export default function App() {
                         <button
                           type="button"
                           onClick={() => agregarAlCarrito(prod)}
-                          className="mt-1 text-[11px] font-semibold text-vinotinto-oscuro underline"
+                          className="mt-1 text-[11px] font-semibold text-[#622c1c] underline"
                         >
                           + Pasar al carrito
                         </button>
@@ -1092,7 +1091,7 @@ export default function App() {
                 href={getWhatsAppLink("la lista de mis favoritos")}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full py-3 bg-vinotinto-oscuro text-crema text-center text-sm font-bold rounded-xl shadow hover:opacity-90 transition flex justify-center items-center gap-2"
+                className="w-full py-3 bg-[#622c1c] text-crema text-center text-sm font-bold rounded-xl shadow hover:opacity-90 transition flex justify-center items-center gap-2"
               >
                 Cotizar favoritos por WhatsApp
               </a>
@@ -1140,7 +1139,7 @@ export default function App() {
                             : prev.index - 1,
                       }))
                     }
-                    className="absolute left-2 sm:left-4 bg-white/95 hover:bg-white text-vinotinto-oscuro p-3 rounded-full shadow-lg transition"
+                    className="absolute left-2 sm:left-4 bg-white/95 hover:bg-white text-[#622c1c] p-3 rounded-full shadow-lg transition"
                   >
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                       <path d="m15 18-6-6 6-6" />
@@ -1158,7 +1157,7 @@ export default function App() {
                             : prev.index + 1,
                       }))
                     }
-                    className="absolute right-2 sm:right-4 bg-white/95 hover:bg-white text-vinotinto-oscuro p-3 rounded-full shadow-lg transition"
+                    className="absolute right-2 sm:right-4 bg-white/95 hover:bg-white text-[#622c1c] p-3 rounded-full shadow-lg transition"
                   >
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                       <path d="m9 18 6-6-6-6" />

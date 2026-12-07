@@ -16,15 +16,15 @@ export const INITIAL_PRODUCTS = [
   {
     id: 1,
     name: "Tapiz Vertical",
-    price: 120000,
+    price: 210000,
     category: "Tapiz",
-    status: "disponible",
+    status: "bajo_encargo",
     images: [
       "/productos/tapiz-vertical.jpeg",
       "/productos/tapiz-vertical-2.jpeg",
     ],
     description:
-      "Hermoso tapiz tejido a mano con hilo de algodón 100% natural, ideal para dar calidez a tu sala o habitación.",
+      "Tapiz vertical hecho a mano con hilo de algodón 100% natural y soporte de bambú. Puedes pedir el tuyo con el toque de color que más se ajuste a tu hogar.",
   },
   {
     id: 2,
@@ -34,7 +34,7 @@ export const INITIAL_PRODUCTS = [
     status: "bajo_encargo",
     images: ["/productos/tapiz-rogala.jpeg", "/productos/tapiz-rogala-2.jpeg"],
     description:
-      "Tapiz de gran formato con nudos intrincados tejido a mano. Se elabora bajo encargo en los tonos que prefieras.",
+      "Tapiz hecho a mano con diseño de Rogala de gran formato con nudos intrincados. Se elabora bajo encargo en los tonos que prefieras.",
   },
   {
     id: 3,
@@ -44,30 +44,30 @@ export const INITIAL_PRODUCTS = [
     status: "disponible",
     images: ["/productos/portamatero.jpeg"],
     description:
-      "Soporte para plantas con nudos intrincados. Dale vida vertical a tus espacios favoritos.",
+      "Soporte para plantas pequeñas o medianas. Añádele un toque más a la magia que ya está en tu hogar.",
   },
   {
     id: 4,
-    name: "Set de 4 Portavasos",
+    name: "Portavaso",
     price: 30000,
     category: "Portavasos",
     status: "bajo_encargo",
     images: ["/productos/portavasos.jpeg"],
     description:
-      "Portavasos circulares con flecos bohemios. Protegen tus superficies y decoran tu mesa.",
+      "Portavasos con flecos bohemios. Protegen tus superficies y decoran tu mesa.",
   },
   {
     id: 5,
     name: "Llavero Flores",
     price: 25000,
     category: "Llaveros",
-    status: "disponible",
+    status: "bajo_encargo",
     images: [
       "/productos/llavero-flores.jpeg",
       "/productos/llavero-flores-2.jpeg",
     ],
     description:
-      "Llavero con diseño floral tejido a mano, suave y resistente para tus llaves o bolso.",
+      "Llavero con diseño floral, suave y resistente para tus llaves o bolso.",
   },
   {
     id: 6,
@@ -87,7 +87,7 @@ export const INITIAL_PRODUCTS = [
     name: "Llavero Espiral",
     price: 15000,
     category: "Llaveros",
-    status: "disponible",
+    status: "bajo_encargo",
     images: ["/productos/llavero-espiral.jpeg"],
     description:
       "Llavero con tejido en espiral, ligero y resistente para tus llaves o bolso.",
@@ -110,50 +110,50 @@ export const INITIAL_PRODUCTS = [
   {
     id: 10,
     name: "Aretes 4,5cm",
-    price: 20000,
+    price: 25000,
     category: "Aretes",
-    status: "disponible",
+    status: "bajo_encargo",
     images: [
       "/productos/aretes-4.5.jpeg",
       "/productos/aretes-colores-4.5.jpeg",
     ],
     description:
-      "Aretes artesanales ligeros y elegantes en hilo de algodón fino.",
+      "Aretes artesanales grandes, ligeros y elegantes para cualquier ocasión.",
   },
   {
     id: 11,
     name: "Aretes 2,5cm",
-    price: 15000,
+    price: 20000,
     category: "Aretes",
-    status: "disponible",
+    status: "bajo_encargo",
     images: ["/productos/aretes-2.5.jpeg"],
     description:
-      "Aretes artesanales compactos, ligeros y elegantes en hilo de algodón fino.",
+      "Aretes artesanales pequeños, ligeros y elegantes para cualquier ocasión.",
   },
   {
     id: 12,
     name: "Aretes Diamante",
     price: 40000,
     category: "Aretes",
-    status: "disponible",
+    status: "bajo_encargo",
     images: [
       "/productos/aretes-diamante.jpeg",
       "/productos/aretes-diamante-2.jpeg",
     ],
     description:
-      "Aretes artesanales con diseño geométrico diamante en hilo de algodón fino.",
+      "Aretes artesanales con diseño geométrico diamante, ligeros y elegantes.",
   },
   {
     id: 13,
     name: "Aretes Plumas",
     price: 25000,
     category: "Aretes",
-    status: "disponible",
+    status: "bajo_encargo",
     images: [
       "/productos/aretes-plumas.jpeg",
       "/productos/aretes-plumas-2.jpeg",
     ],
     description:
-      "Aretes artesanales estilo pluma, suaves, ligeros y con caída natural.",
+      "Aretes artesanales estilo pluma, ligeros y con caída natural.",
   },
 ];
